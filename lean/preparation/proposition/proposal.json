@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A(0)=1,\\qquad A'(x)=A\\bigl(x(A'(x))^4\\bigr).",
+      "id": "normalized-equation",
+      "lean_fragment": "def HannaA232694Normalized (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 1 ∧\n    PowerSeries.derivative (R := ℚ) A = A.subst (X * (PowerSeries.derivative (R := ℚ) A) ^ 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalized equation has a unique formal solution.",
+      "id": "unique-normalized-series",
+      "lean_fragment": "  (∃! A : PowerSeries ℚ, HannaA232694Normalized A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer \\(n\\ge 0\\), put \\(a(n)=n!\\,[x^n]A(x)\\).",
+      "id": "exponential-coefficients",
+      "lean_fragment": "        (∀ n : ℕ, (n.factorial : ℚ) * coeff n A = (a n : ℚ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)\\equiv 1\\pmod{8}\\qquad(n\\ge 0).",
+      "id": "modulo-eight",
+      "lean_fragment": "          (∀ n : ℕ, (8 : ℤ) ∣ a n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2eda3af88a9719773cad2c81711a91cb18f74b71",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies the formal series by a unique normalized solution and requires an integer exponential coefficient with residue 1 modulo 8 at each index, including zero.",
+      "credit": "OEIS history credits Paul D. Hanna with the conjecture in revision 2 on 27 November 2013. The reviewed wording is from revision 7, dated 3 December 2013. At TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1, HannaA232694Congruences.result establishes the all-index integer witness and modulo 8 conclusion. The proof adapter invokes PowerSeriesNormalizedContraction.exists_unique_fixed at the same commit to establish the normalized solution.",
+      "motivation": "Paul D. Hanna asks for the residue modulo 8 of every exponential coefficient of the normalized derivative-substitution series A232694.",
+      "statement": "Let \\(A(x)\\) be the formal power series in \\(\\mathbb{Q}[[x]]\\) specified by\n\\[\nA(0)=1,\\qquad A'(x)=A\\bigl(x(A'(x))^4\\bigr).\n\\]\nThe normalized equation has a unique formal solution. For every integer \\(n\\ge 0\\), put \\(a(n)=n!\\,[x^n]A(x)\\). Hanna’s conjecture asserts that all these values are integers and satisfy\n\\[\na(n)\\equiv 1\\pmod{8}\\qquad(n\\ge 0).\n\\]",
+      "title": "Hanna’s modulo 8 conjecture for OEIS A232694"
+    },
+    "zh": {
+      "contribution": "冻结命题明确断言正规化形式解存在且唯一，并要求从下标零起的每一项指数系数都是余数为 1 的整数。",
+      "credit": "OEIS 编辑历史显示 Paul D. Hanna 于 2013 年 11 月 27 日在第 2 版录入这条猜想，本次核对采用 2013 年 12 月 3 日的第 7 版。TrureTuring 固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 中的 HannaA232694Congruences.result 证明全下标的整数系数和模 8 结论，证明适配另调用同一提交的 PowerSeriesNormalizedContraction.exists_unique_fixed 确立正规化解。",
+      "motivation": "Paul D. Hanna 询问由正规化导数代入方程定义的 A232694，其每一项指数生成函数系数的模 8 余数是否为 1。",
+      "statement": "设 \\(A(x)\\) 是由下列方程确定的有理系数形式幂级数 \\(A(x)\\in\\mathbb{Q}[[x]]\\)。\n\\[\nA(0)=1,\\qquad A'(x)=A\\bigl(x(A'(x))^4\\bigr).\n\\]\n满足这一正规化条件的形式解存在且唯一。对每个整数 \\(n\\ge 0\\)，令 \\(a(n)=n!\\,[x^n]A(x)\\)。Hanna 猜想这些值均为整数，且满足\n\\[\na(n)\\equiv 1\\pmod{8}\\qquad(n\\ge 0).\n\\]",
+      "title": "Hanna 的 OEIS A232694 模 8 同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-092950-245B-HannaA232694ModEight",
+  "review_scope": {
+    "boundary_cases": "At n = 0 the factorial is 1 and the coefficient equals A(0) = 1, so 8 divides the difference 0. No index cutoff is imposed.",
+    "correspondence": {
+      "conclusion": "The normalized solution exists uniquely and each factorial-scaled coefficient is an integer congruent to 1 modulo 8.",
+      "correspondence": "The English and Chinese publication statements agree with the frozen manuscript and Lean. The upstream literal equation and factorial coefficient are definitionally equal to their frozen counterparts.",
+      "definitions": "The first EXAMPLE uses factorial denominators and OFFSET gives starting index zero. The code uses PowerSeries over ℚ, formal derivative, formal substitution and integer divisibility.",
+      "hypotheses": "A is a rational formal power series with constant term 1, satisfying the literal fourth-power derivative-substitution equation. The inner series contains a factor x and has zero constant term.",
+      "reviewer": "site-review-XpaUycl5GrLoBGcUyFYtniAM04HkMQX_z0WQXWuXhrs",
+      "scope": "The second A232694 conjecture covers every natural index. The first A232694 conjecture, modulo 3 from index 3, has a separate publication. Related A232686, A232695 and A232696 entries use different equations.",
+      "source_statement": "Paul D. Hanna, OEIS A232694, revision 7, 3 December 2013. NAME specifies the equation and COMMENTS under CONJECTURES gives the modulo 8 assertion as the second item. The OEIS history records Hanna inserting both residue assertions in revision 2 on 27 November 2013."
+    },
+    "dependencies": "The target imports Mathlib formal derivative, substitution and factorial. The separate proof uses HannaA232694Congruences.result and PowerSeriesNormalizedContraction.exists_unique_fixed at the pinned TrureTuring commit.",
+    "domains": "A is in ℚ[[x]], the indices are natural numbers, and the witness sequence and congruence are in ℤ.",
+    "nonvacuity": "Formal integration with integration constant 1 gives a map whose output agrees through one more coefficient whenever its inputs agree through a positive number of coefficients. The resulting unique fixed point satisfies the normalized equation. This assertion is a conjunct of the frozen target.",
+    "preparer": "site-publication-2eda3af88a9719773cad2c81711a91cb18f74b71",
+    "reviewer": "site-review-XpaUycl5GrLoBGcUyFYtniAM04HkMQX_z0WQXWuXhrs",
+    "source_sha256": "553e1cae845196bdafeeca5fcde5af1344c21920623a1090786c985c96e25a93",
+    "target_digest": "43aa75c8236e82ca891b0880112e8575bd6dd52b2515012694f81ed314e71ef2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A232694, revision 7 (3 December 2013), COMMENTS under CONJECTURES, second assertion “a(n) == 1 (mod 8) for n>=0.”",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the congruence in OEIS A232694. The pinned TrureTuring declaration HannaA232694Congruences.result proves integrality and both congruences in the entry for every normalized solution. Its second congruence applies here.",
+    "revision": "2eda3af88a9719773cad2c81711a91cb18f74b71",
+    "sha256": "553e1cae845196bdafeeca5fcde5af1344c21920623a1090786c985c96e25a93"
+  },
+  "source_digest": "553e1cae845196bdafeeca5fcde5af1344c21920623a1090786c985c96e25a93",
+  "sources": {
+    "README.md": {
+      "sha256": "553e1cae845196bdafeeca5fcde5af1344c21920623a1090786c985c96e25a93"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Derivative\nimport Mathlib.RingTheory.PowerSeries.Substitution\nimport Mathlib.Data.Nat.Factorial.Basic\n\nopen PowerSeries\n\ndef HannaA232694Normalized (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 1 ∧\n    PowerSeries.derivative (R := ℚ) A = A.subst (X * (PowerSeries.derivative (R := ℚ) A) ^ 4)\n\ndef wishpool_target_prop : Prop :=\n  (∃! A : PowerSeries ℚ, HannaA232694Normalized A) ∧\n    ∀ A : PowerSeries ℚ, HannaA232694Normalized A →\n      ∃ a : ℕ → ℤ,\n        (∀ n : ℕ, (n.factorial : ℚ) * coeff n A = (a n : ℚ)) ∧\n          (∀ n : ℕ, (8 : ℤ) ∣ a n - 1)\n",
+    "state": "preparing",
+    "target_digest": "43aa75c8236e82ca891b0880112e8575bd6dd52b2515012694f81ed314e71ef2"
+  },
+  "target_id": "proposition"
+}

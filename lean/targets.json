@@ -24,6 +24,30 @@
           "value": "该猜想给出这一正规化导数代入方程所定义的指数生成函数每一项系数模 \\(8\\) 的余数，包含下标为零的一项。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0 the factorial is 1 and the coefficient equals A(0) = 1, so 8 divides the difference 0. No index cutoff is imposed.",
+        "correspondence": {
+          "conclusion": "The normalized solution exists uniquely and each factorial-scaled coefficient is an integer congruent to 1 modulo 8.",
+          "correspondence": "The English and Chinese publication statements agree with the frozen manuscript and Lean. The upstream literal equation and factorial coefficient are definitionally equal to their frozen counterparts.",
+          "definitions": "The first EXAMPLE uses factorial denominators and OFFSET gives starting index zero. The code uses PowerSeries over ℚ, formal derivative, formal substitution and integer divisibility.",
+          "hypotheses": "A is a rational formal power series with constant term 1, satisfying the literal fourth-power derivative-substitution equation. The inner series contains a factor x and has zero constant term.",
+          "reviewer": "site-review-XpaUycl5GrLoBGcUyFYtniAM04HkMQX_z0WQXWuXhrs",
+          "scope": "The second A232694 conjecture covers every natural index. The first A232694 conjecture, modulo 3 from index 3, has a separate publication. Related A232686, A232695 and A232696 entries use different equations.",
+          "source_statement": "Paul D. Hanna, OEIS A232694, revision 7, 3 December 2013. NAME specifies the equation and COMMENTS under CONJECTURES gives the modulo 8 assertion as the second item. The OEIS history records Hanna inserting both residue assertions in revision 2 on 27 November 2013."
+        },
+        "dependencies": "The target imports Mathlib formal derivative, substitution and factorial. The separate proof uses HannaA232694Congruences.result and PowerSeriesNormalizedContraction.exists_unique_fixed at the pinned TrureTuring commit.",
+        "domains": "A is in ℚ[[x]], the indices are natural numbers, and the witness sequence and congruence are in ℤ.",
+        "evidence": {
+          "audit_sha256": "454bf9fb46c16e66cbc8c376ef22e4e12f4a9a8e75c36c255c997b065f9a3c9e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ede3df84d7f80108fe87ea24005a23cd6f447a77d58a5621e7ceeb645502a965"
+        },
+        "nonvacuity": "Formal integration with integration constant 1 gives a map whose output agrees through one more coefficient whenever its inputs agree through a positive number of coefficients. The resulting unique fixed point satisfies the normalized equation. This assertion is a conjunct of the frozen target.",
+        "preparer": "site-publication-2eda3af88a9719773cad2c81711a91cb18f74b71",
+        "reviewer": "site-review-XpaUycl5GrLoBGcUyFYtniAM04HkMQX_z0WQXWuXhrs",
+        "source_sha256": "553e1cae845196bdafeeca5fcde5af1344c21920623a1090786c985c96e25a93",
+        "target_digest": "43aa75c8236e82ca891b0880112e8575bd6dd52b2515012694f81ed314e71ef2"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "2eda3af88a9719773cad2c81711a91cb18f74b71",
         "sha256": "553e1cae845196bdafeeca5fcde5af1344c21920623a1090786c985c96e25a93"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "43aa75c8236e82ca891b0880112e8575bd6dd52b2515012694f81ed314e71ef2"
     }
   }
