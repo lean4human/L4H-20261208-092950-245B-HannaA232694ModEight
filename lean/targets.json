@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-092950-245B-HannaA232694ModEight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(A(x)\\) be the formal power series in \\(\\mathbb{Q}[[x]]\\) specified by\n\\[\nA(0)=1,\\qquad A'(x)=A\\bigl(x(A'(x))^4\\bigr).\n\\]\nThe normalized equation has a unique formal solution. For every integer \\(n\\ge 0\\), put \\(a(n)=n!\\,[x^n]A(x)\\). Hanna’s conjecture asserts that all these values are integers and satisfy\n\\[\na(n)\\equiv 1\\pmod{8}\\qquad(n\\ge 0).\n\\]",
+          "title": "Hanna’s modulo 8 conjecture for OEIS A232694",
+          "value": "The conjecture determines the residue modulo \\(8\\) of every exponential coefficient of the normalized derivative-substitution series, including the term at index zero."
+        },
+        "zh": {
+          "statement": "设 \\(A(x)\\) 是由下列方程确定的有理系数形式幂级数 \\(A(x)\\in\\mathbb{Q}[[x]]\\)。\n\\[\nA(0)=1,\\qquad A'(x)=A\\bigl(x(A'(x))^4\\bigr).\n\\]\n满足这一正规化条件的形式解存在且唯一。对每个整数 \\(n\\ge 0\\)，令 \\(a(n)=n!\\,[x^n]A(x)\\)。Hanna 猜想这些值均为整数，且满足\n\\[\na(n)\\equiv 1\\pmod{8}\\qquad(n\\ge 0).\n\\]",
+          "title": "Hanna 的 OEIS A232694 模 8 同余猜想",
+          "value": "该猜想给出这一正规化导数代入方程所定义的指数生成函数每一项系数模 \\(8\\) 的余数，包含下标为零的一项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A232694, revision 7 (3 December 2013), COMMENTS under CONJECTURES, second assertion “a(n) == 1 (mod 8) for n>=0.”",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the congruence in OEIS A232694. The pinned TrureTuring declaration HannaA232694Congruences.result proves integrality and both congruences in the entry for every normalized solution. Its second congruence applies here.",
+        "revision": "2eda3af88a9719773cad2c81711a91cb18f74b71",
+        "sha256": "553e1cae845196bdafeeca5fcde5af1344c21920623a1090786c985c96e25a93"
+      },
+      "state": "preparing",
+      "target_digest": "43aa75c8236e82ca891b0880112e8575bd6dd52b2515012694f81ed314e71ef2"
+    }
+  }
 }
