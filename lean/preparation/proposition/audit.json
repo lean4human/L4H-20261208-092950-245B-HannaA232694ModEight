@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The degree-zero part of the equation gives the first derivative coefficient equal to 1.",
+      "clause": "normalized-equation",
+      "conclusion": "The derivative of A is the substitution of X times the fourth power of that derivative into A.",
+      "definitions": "constantCoeff, derivative, X, the fourth power and subst implement the displayed equation.",
+      "dependencies": "The target imports Mathlib formal derivative, substitution and factorial. The separate proof uses HannaA232694Congruences.result and PowerSeriesNormalizedContraction.exists_unique_fixed at the pinned TrureTuring commit.",
+      "hypotheses": "A has constant coefficient 1. The factor X makes the inner series admissible for formal substitution.",
+      "nonvacuity": "Formal integration with integration constant 1 gives a map whose output agrees through one more coefficient whenever its inputs agree through a positive number of coefficients. The resulting unique fixed point satisfies the normalized equation. This assertion is a conjunct of the frozen target.",
+      "quantifiers": "For a normalized formal solution A.",
+      "scope_and_credit": "OEIS A232694 revision 7, NAME (%N), Paul D. Hanna.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integration constant fixes degree zero. For positive degrees the integration denominators are nonzero in ℚ.",
+      "clause": "unique-normalized-series",
+      "conclusion": "Existence and uniqueness justify the series specified in the OEIS entry.",
+      "definitions": "The normalized solutions are the fixed points of the formal integral of the right-hand side with constant term 1.",
+      "dependencies": "The target imports Mathlib formal derivative, substitution and factorial. The separate proof uses HannaA232694Congruences.result and PowerSeriesNormalizedContraction.exists_unique_fixed at the pinned TrureTuring commit.",
+      "hypotheses": "Substitution is defined by the zero constant coefficient of the inner series.",
+      "nonvacuity": "Formal integration with integration constant 1 gives a map whose output agrees through one more coefficient whenever its inputs agree through a positive number of coefficients. The resulting unique fixed point satisfies the normalized equation. This assertion is a conjunct of the frozen target.",
+      "quantifiers": "There exists exactly one A in PowerSeries ℚ satisfying HannaA232694Normalized.",
+      "scope_and_credit": "The equation and first PARI algorithm are in Hanna’s OEIS entry. The proof adapter establishes formal existence and uniqueness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0, the factorial is 1 and the degree-zero coefficient is A(0) = 1, so the integer witness has a(0) = 1.",
+      "clause": "exponential-coefficients",
+      "conclusion": "The cast of a(n) to ℚ equals the factorial-scaled coefficient. Injectivity of the integer cast makes the values determinate.",
+      "definitions": "The term a(n) is n! times the ordinary coefficient of degree n, as seen in the exponential series expansion.",
+      "dependencies": "The target imports Mathlib formal derivative, substitution and factorial. The separate proof uses HannaA232694Congruences.result and PowerSeriesNormalizedContraction.exists_unique_fixed at the pinned TrureTuring commit.",
+      "hypotheses": "The witness is for the same normalized series used in the congruence.",
+      "nonvacuity": "The normalized solution exists, and the upstream result supplies the integer witness.",
+      "quantifiers": "For each normalized solution A there is one sequence a : ℕ → ℤ representing its coefficients at every index.",
+      "scope_and_credit": "OEIS EXAMPLE (%e) and OFFSET (%O). TrureTuring supplies integrality for every coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the factorial is 1 and the coefficient equals A(0) = 1, so 8 divides the difference 0. No index cutoff is imposed.",
+      "clause": "modulo-eight",
+      "conclusion": "Every exponential coefficient has residue 1 modulo 8.",
+      "definitions": "Integer divisibility 8 ∣ a(n) − 1 expresses a(n) ≡ 1 modulo 8.",
+      "dependencies": "The target imports Mathlib formal derivative, substitution and factorial. The separate proof uses HannaA232694Congruences.result and PowerSeriesNormalizedContraction.exists_unique_fixed at the pinned TrureTuring commit.",
+      "hypotheses": "The coefficients come from the normalized formal solution and the factorial scaling in the previous clause.",
+      "nonvacuity": "The same integer witness satisfies the coefficient equalities and all congruences.",
+      "quantifiers": "Every n : ℕ, including zero.",
+      "scope_and_credit": "OEIS A232694 revision 7, COMMENTS (%C), second assertion under CONJECTURES. HannaA232694Congruences.result supplies the corresponding conjunct.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ede3df84d7f80108fe87ea24005a23cd6f447a77d58a5621e7ceeb645502a965",
+  "repository": "lean4human/L4H-20261208-092950-245B-HannaA232694ModEight",
+  "reviewer_operation": "site-review-XpaUycl5GrLoBGcUyFYtniAM04HkMQX_z0WQXWuXhrs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A232694 revision 7 provides the equation, normalization, exponential expansion, offset and the complete second conjecture. The frozen target expresses the indexed integer congruence and makes the definition of its sequence explicit through unique existence. The original request, accepted publication content and frozen manuscript agree. The same-entry modulo 3 conjecture and the nearby derivative-substitution entries have different mathematical conclusions or defining equations.",
+  "source_digest": "553e1cae845196bdafeeca5fcde5af1344c21920623a1090786c985c96e25a93",
+  "target_id": "proposition"
+}
